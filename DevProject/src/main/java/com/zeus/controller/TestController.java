@@ -105,12 +105,15 @@ public class TestController {
 		ResponseEntity<String> entity = new ResponseEntity<String>("SUCCESS", HttpStatus.OK);
 		return entity;
 	}
+	
 	@PostMapping(value = "/test/gohome4",produces = "text/plain;charset=UTF-8")
-	public ResponseEntity<String> gohome4(MultipartFile file) {
+	public ResponseEntity<String> gohome4 (MultipartFile file) {
 		log.info("test/gohome4 " + file.getOriginalFilename());
 		log.info("test/gohome4 " + file.getSize());
 		log.info("test/gohome4 " + file.getContentType());
+		
 		ResponseEntity<String> entity = new ResponseEntity<String>("SUCCESS", HttpStatus.OK);
+		log.info("파일이 전송되었습니다.");
 		return entity;
 	}
 //	@RequestMapping(value = "/test/gohome2", method = RequestMethod.POST)
