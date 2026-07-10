@@ -90,4 +90,12 @@ public class BoardController {
 		ResponseEntity<String> message = new ResponseEntity<String>("SUCCESS",HttpStatus.OK);
 		return message;
 	}
-}
+	
+
+		
+		@RequestMapping(value="/board/insertForm",method = RequestMethod.GET)
+		public String boardInsert(Model model) {
+			return "board/insertForm";
+		};
+
+};

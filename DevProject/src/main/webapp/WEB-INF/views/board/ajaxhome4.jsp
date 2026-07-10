@@ -10,7 +10,7 @@
 	src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 <script type="text/javascript">
 				$(document).ready(function() {
-		$("sendFile").on("change", function(event) {
+		$("#sendFile").on("change", function(event) {
 			console.log("change");
 			
 			var files = event.target.files;
@@ -39,7 +39,7 @@
 	<h1>파일 업로드 Ajax로 요청처리</h1>
 
 	<div>
-		<input type=" file" id="sendFile">
+		<input type="file" id="sendFile">
 	</div>
 </body>
 </html>

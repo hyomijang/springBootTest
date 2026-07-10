@@ -1,0 +1,326 @@
+@charset "UTF-8";
+
+/* 신비로운 오로라 그라데이션 배경 + 움직이는 애니메이션 */
+body {
+	font-family: 'Pretendard', -apple-system, system-ui, sans-serif;
+	background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+	background-size: 400% 400%;
+	animation: gradientBG 15s ease infinite;
+	color: #191f28;
+	margin: 0;
+	padding: 60px 0;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 100vh;
+	letter-spacing: -0.3px;
+	box-sizing: border-box;
+	overflow: hidden; /* 화면 밖 비행 시 스크롤바 방지 */
+	position: relative;
+}
+
+@keyframes gradientBG {
+	0% { background-position: 0% 50%; }
+	50% { background-position: 100% 50%; }
+	100% { background-position: 0% 50%; }
+}
+
+/* 메인 레이아웃 컨테이너 (가로 80vh) */
+.main-wrapper {
+	width: 80vh; 
+	display: flex;
+	flex-direction: column;
+	gap: 28px;
+	animation: slideUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+	position: relative;
+	z-index: 10;
+}
+
+@keyframes slideUp {
+	from { opacity: 0; transform: translateY(40px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+/* 1. 분리형 타이틀: 힙한 그라데이션 텍스트 + 통통 튀는 애니메이션 */
+.form-title {
+	font-size: 36px;
+	font-weight: 900;
+	color: #ffffff;
+	text-shadow: 0 4px 12px rgba(0,0,0,0.15);
+	margin: 0;
+	padding-left: 8px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+/* 기본 바운스 효과 */
+.form-title span {
+	display: inline-block;
+	position: relative;
+	animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+	0%, 100% { transform: translateY(0); }
+	50% { transform: translateY(-8px); }
+}
+
+/* ----------------------------------------
+   ★ [이스터 에그] 타이틀 위 가로 질주 로켓 & 엔진 연기
+   ---------------------------------------- */
+.form-title span .smoke-particle {
+	position: absolute;
+	left: -25px; /* 가로 비행 시 로켓 꽁무니 뒤편(왼쪽)에 위치 */
+	top: 50%;
+	transform: translateY(-50%) scale(0.5);
+	font-size: 14px;
+	color: rgba(255, 255, 255, 0.8);
+	font-style: normal;
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* 클릭 시 클래스 주입에 따른 일자 가로 비행 키프레임 (우측 이탈 -> 좌측 진입 -> 제자리) */
+.form-title span.easter-active {
+	animation: rocketHorizontalOrbit 2.5s cubic-bezier(0.42, 0, 0.3, 1.2) forwards;
+}
+
+/* 비행 중일 때 연기가 격렬하게 뿜어져 나옴 */
+.form-title span.easter-active .smoke-particle {
+	animation: horizontalSmoke 0.5s linear infinite;
+}
+
+/* 타이틀 위 가로 일자 비행 궤적 키프레임 */
+@keyframes rocketHorizontalOrbit {
+	0% { transform: translateX(0) rotate(0deg) scale(1); opacity: 1; }
+	
+	/* 1단계: 우측 방향으로 직선 급가속하여 타이틀 위 글자들을 스쳐 지나며 화면 이탈 */
+	35% { transform: translateX(100vw) rotate(0deg) scale(1.2); opacity: 0; }
+	
+	/* 2단계: 화면 왼쪽 바깥으로 순간이동 (이때는 보이지 않음) */
+	38% { transform: translateX(-100vw) rotate(0deg) scale(1.2); opacity: 0; }
+	
+	/* 3단계: 왼쪽 바깥에서 다시 가로 일직선으로 웅장하게 복귀 진입 */
+	70% { transform: translateX(-50px) rotate(0deg) scale(1.05); opacity: 1; }
+	
+	/* 4단계: 원래 자리로 부드러운 쿠션감과 함께 안착 */
+	100% { transform: translateX(0) rotate(0deg) scale(1); opacity: 1; }
+}
+
+/* 뒤로 뿜어지는 엔진 가스 흔적 애니메이션 */
+@keyframes horizontalSmoke {
+	0% { opacity: 0; transform: translateY(-50%) translateX(0) scale(0.6); text-shadow: none; }
+	50% { opacity: 1; transform: translateY(-50%) translateX(-15px) scale(1.3); color: #fff; text-shadow: 0 0 8px #ff007f, 0 0 15px #7f00ff; }
+	100% { opacity: 0; transform: translateY(-50%) translateX(-30px) scale(0.7); }
+}
+
+
+/* 2. 하이퍼 모던 글래스모피즘 카드 박스 */
+.write-card {
+	background: rgba(255, 255, 255, 0.85);
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+	border-radius: 32px;
+	border: 1px solid rgba(255, 255, 255, 0.5);
+	padding: 50px;
+	box-sizing: border-box;
+	box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1), 
+	            0 0 0 1px rgba(255,255,255,0.4) inset;
+	transition: transform 0.3s ease;
+}
+
+.write-card:hover {
+	transform: translateY(-2px);
+}
+
+.input-group {
+	margin-bottom: 28px;
+	position: relative;
+}
+
+.input-group:last-child {
+	margin-bottom: 0;
+}
+
+.input-group label {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 16px;
+	font-weight: 700;
+	margin-bottom: 12px;
+	color: #333d4b;
+	transition: all 0.3s ease;
+}
+
+.input-field {
+	width: 100%;
+	padding: 18px 24px;
+	font-size: 16px;
+	font-family: inherit;
+	color: #191f28;
+	background: #ffffff;
+	border: 2px solid #e5e8eb;
+	border-radius: 18px;
+	box-sizing: border-box;
+	transition: all 0.4s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+}
+
+.input-field::placeholder {
+	color: #b0b8c1;
+}
+
+.input-field:focus {
+	background-color: #ffffff;
+	border-color: #ff3366; 
+	outline: none;
+	box-shadow: 0 15px 30px rgba(255, 51, 102, 0.2), 
+	            0 0 0 4px rgba(255, 51, 102, 0.1);
+	transform: scale(1.03) translateY(-3px);
+}
+
+.input-group:focus-within label {
+	color: #ff3366;
+	transform: translateX(4px) scale(1.05);
+}
+
+textarea.input-field {
+	height: 200px;
+	resize: none;
+	line-height: 1.6;
+}
+
+.error-text {
+	display: block;
+	font-size: 13px;
+	color: #f04452;
+	margin-top: 8px;
+	font-weight: 600;
+	padding-left: 6px;
+	animation: shake 0.3s ease-in-out;
+}
+
+@keyframes shake {
+	0%, 100% { transform: translateX(0); }
+	20%, 60% { transform: translateX(-4px); }
+	40%, 80% { transform: translateX(4px); }
+}
+
+/* 3. 박스 밖의 파티 타임 버튼 그룹 */
+.action-group {
+	display: flex;
+	justify-content: flex-end;
+	gap: 16px;
+}
+
+.action-btn {
+	min-width: 160px;
+	padding: 18px 32px;
+	font-size: 16px;
+	font-weight: 700;
+	font-family: inherit;
+	border: none;
+	border-radius: 18px;
+	cursor: pointer;
+	position: relative;
+	overflow: hidden;
+	transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+	box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.btn-submit {
+	background: linear-gradient(135deg, #ff007f, #7f00ff);
+	color: #ffffff;
+}
+
+.btn-submit:hover {
+	transform: scale(1.08) translateY(-4px);
+	box-shadow: 0 15px 30px rgba(127, 0, 255, 0.4);
+}
+
+.btn-cancel {
+	background-color: #191f28;
+	color: #23d5ab;
+	border: 2px solid #23d5ab;
+}
+
+.btn-cancel:hover {
+	background-color: #23d5ab;
+	color: #191f28;
+	transform: scale(1.05) translateY(-2px);
+	box-shadow: 0 12px 24px rgba(35, 213, 171, 0.3);
+}
+
+
+/* ----------------------------------------
+   ★ [발행하기 전면 연출] 초대형 화면 질주 로켓 레이어
+   ---------------------------------------- */
+.screen-rocket-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	z-index: 9999; 
+	pointer-events: none; 
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+.screen-rocket-overlay.launch-active {
+	visibility: visible;
+	background: rgba(25, 31, 40, 0.15);
+	backdrop-filter: blur(4px);
+	transition: background 0.4s, backdrop-filter 0.4s;
+}
+
+.giant-rocket {
+	font-size: 140px; 
+	position: absolute;
+	bottom: -200px;
+	left: -200px;
+	transform: rotate(45deg);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.giant-rocket::after {
+	content: '';
+	position: absolute;
+	bottom: -40px;
+	width: 60px;
+	height: 150px;
+	background: linear-gradient(to bottom, #ff007f, #ff7e5f, transparent);
+	filter: blur(10px);
+	border-radius: 50%;
+	opacity: 0;
+}
+
+.screen-rocket-overlay.launch-active .giant-rocket {
+	animation: grandLaunch 1.4s cubic-bezier(0.66, 0, 0.2, 1) forwards;
+}
+
+.screen-rocket-overlay.launch-active .giant-rocket::after {
+	opacity: 1;
+}
+
+@keyframes grandLaunch {
+	0% {
+		bottom: -250px;
+		left: -250px;
+		transform: rotate(45deg) scale(0.6);
+	}
+	40% {
+		transform: rotate(45deg) scale(1.4);
+		filter: drop-shadow(0 0 50px rgba(255, 0, 127, 0.8));
+	}
+	100% {
+		bottom: 120%;
+		left: 120%;
+		transform: rotate(45deg) scale(1.8);
+	}
+}
