@@ -116,12 +116,13 @@ public class TestController {
 		log.info("파일이 전송되었습니다.");
 		return entity;
 	}
-//	@RequestMapping(value = "/test/gohome2", method = RequestMethod.POST)
-//	@ResponseBody
-//	public ArrayList<Address> gohome3(Model model, @ModelAttribute BoardDTO bdo) {
-//		ArrayList<Address> addresslist = bdo.getAddress();
-//		log.info("test/Address =  " + addresslist.toString());
-//		
-//		return addresslist;
-//	}
+	
+	@RequestMapping(value = "/test/gohome2", method = RequestMethod.POST)
+	@ResponseBody
+	public ArrayList<Address> gohome3(Model model, @ModelAttribute BoardDTO bdo) {
+		ArrayList<Address> addresslist = bdo.getAddress();
+		log.info("test/Address =  " + addresslist.toString());
+		
+		return addresslist;
+	}
 }

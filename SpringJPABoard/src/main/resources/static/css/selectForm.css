@@ -1,0 +1,235 @@
+@charset "UTF-8";
+
+/* 신비로운 오로라 그라데이션 배경 + 움직이는 애니메이션 (이전 페이지들과 싱크 연동) */
+body {
+    font-family: 'Pretendard', -apple-system, system-ui, sans-serif;
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #191f28;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    letter-spacing: -0.3px;
+    box-sizing: border-box;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 최적의 읽기 전용 래퍼 및 전체 부드러운 업 모션 */
+.notion-detail-wrapper {
+    width: 100%;
+    max-width: 780px; 
+    padding: 60px 24px;
+    box-sizing: border-box;
+    animation: slideUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 🪐 하이퍼 모던 글래스모피즘 아우라 본문 박스 */
+.detail-glass-card {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    padding: 50px 45px;
+    box-sizing: border-box;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12), 
+                0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+    transition: transform 0.3s ease;
+}
+
+.detail-glass-card:hover {
+    transform: translateY(-3px);
+}
+
+/* 📄 노션 페이지 헤더 */
+.notion-page-header {
+    margin-bottom: 28px;
+}
+
+/* 거대 이모지 아이콘 인터랙션 스타일 기획 */
+.notion-page-icon {
+    font-size: 64px; 
+    display: inline-block;
+    margin-bottom: 16px;
+    user-select: none;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.notion-page-icon:hover {
+    transform: scale(1.15) translateY(-5px);
+}
+
+/* ★ [이스터 에그] 클릭 시 격렬하고 입체적인 3D 힙스핀 모션 */
+.notion-page-icon.icon-spin-active {
+    animation: spatialBounceSpin 1s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+@keyframes spatialBounceSpin {
+    0% { transform: scale(1) rotateY(0); }
+    30% { transform: scale(1.4, 0.8) rotateY(180deg) translateY(-10px); }
+    60% { transform: scale(0.85, 1.2) rotateY(360deg) translateY(5px); }
+    100% { transform: scale(1) rotateY(360deg) translateY(0); }
+}
+
+.notion-page-title {
+    font-size: 38px;
+    font-weight: 900;
+    color: #191f28;
+    letter-spacing: -0.8px;
+    line-height: 1.3;
+    margin: 0;
+}
+
+/* 📑 메타데이터 속성 영역 */
+.notion-properties {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 4px;
+    margin-bottom: 40px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.notion-property-row {
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+}
+
+.property-label {
+    width: 110px;
+    color: #6b7684;
+    font-weight: 700;
+    user-select: none;
+}
+
+.property-value {
+    color: #333d4b;
+    font-weight: 500;
+}
+
+.property-value-no {
+    color: #8b95a1;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    background: rgba(0, 0, 0, 0.04);
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+/* 목록 화면의 무지개빛 찬란한 작가 뱃지와 매칭 통일 */
+.writer-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(255, 0, 127, 0.08), rgba(127, 0, 255, 0.08));
+    color: #7f00ff;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid rgba(127, 0, 255, 0.15);
+}
+
+.date-text {
+    font-size: 14px;
+    color: #4e5968;
+    font-weight: 600;
+}
+
+/* 🖋️ 본문 영역 - 아우라 감성에 어울리는 가독성 폰트 디자인 */
+.notion-content-area {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #191f28;
+    min-height: 280px;
+    word-break: break-all;
+    white-space: pre-wrap; 
+    margin-bottom: 48px;
+    padding: 4px;
+}
+
+/* 🛠️ 하단 작업 버튼 대역 단독 포메이션 설계 */
+.notion-action-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid rgba(0, 0, 0, 0.06);
+    padding-top: 28px;
+}
+
+.right-actions {
+    display: flex;
+    gap: 12px;
+}
+
+/* 하이퍼 모던 미니멀 버튼 베이스 스타일 */
+.notion-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 22px;
+    font-size: 14.5px;
+    font-weight: 700;
+    font-family: inherit;
+    text-decoration: none;
+    border-radius: 16px;
+    box-sizing: border-box;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* 1. 목록으로 가기 버튼 (딥 블랙 감성) */
+.notion-btn.list-btn {
+    background-color: #191f28;
+    color: #ffffff;
+    border: none;
+}
+
+.notion-btn.list-btn:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 8px 16px rgba(25, 31, 40, 0.25);
+}
+
+/* 2. 수정하기 버튼 (보라색 네온 그라데이션) */
+.notion-btn.edit-btn {
+    background: linear-gradient(135deg, #7f00ff, #ff007f);
+    color: #ffffff;
+    border: none;
+}
+
+.notion-btn.edit-btn:hover {
+    transform: scale(1.06) translateY(-2px);
+    box-shadow: 0 10px 20px rgba(127, 0, 255, 0.3);
+}
+
+/* 3. 삭제 버튼 (네온 레드 크림슨) */
+.notion-btn.delete-btn {
+    background-color: transparent;
+    color: #f04452;
+    border: 2px solid #f04452;
+}
+
+.notion-btn.delete-btn:hover {
+    background-color: #f04452;
+    color: #ffffff;
+    transform: scale(1.04) translateY(-2px);
+    box-shadow: 0 10px 20px rgba(240, 68, 82, 0.25);
+}
+
+.notion-btn:active {
+    transform: translateY(0) scale(0.98);
+}
