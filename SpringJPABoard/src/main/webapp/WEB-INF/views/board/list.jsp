@@ -70,11 +70,8 @@
 							<td class="col-no">${board.boardNo}</td>
 							<td class="col-title"><span class="title-text">${board.title}</span>
 							</td>
-							<!-- 원본에 누락된 오타(.notion-badge-bg 대신 클래스명 writer-badge로 매핑되어있던 부분)를 
-							     새 테마에 맞추어 완벽하게 스타일링했습니다. -->
 							<td class="col-writer"><span class="writer-badge">${board.writer}</span>
 							</td>
-							<%-- [수정 4] 실제 데이터가 나오는 칸에 날짜(regDate)를 추가합니다. --%>
 							<td class="col-date"><span class="date-text"> <fmt:formatDate
 										value="${board.regDate}" pattern="yyyy-MM-dd HH:mm:ss" />
 							</span></td>

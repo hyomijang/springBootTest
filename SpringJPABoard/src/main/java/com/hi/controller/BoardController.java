@@ -26,13 +26,16 @@ public class BoardController {
 	@Autowired
 	BoardController(BoardserviceImpl boardserviceImpl) {
 		this.boardserviceImpl = boardserviceImpl;
-		// [오류 수정 1] 원래 이 자리에 'this.boardService = boardserviceImpl;'이 없었습니다.
-		// 이 코드가 없으면 /board/insert 실행 시 boardService가 null이라서 NullPointerException 에러가
-		// 발생합니다.
-		// 주입받은 boardserviceImpl을 boardService 변수에도 연결해 줍니다.
 		this.boardService = boardserviceImpl;
 	}
 
+	
+//	private final BoardService boardService;
+//	@Autowired
+//	public BoardController(BoardService  boardService) {
+//		this.boardService = boardService;
+//	}
+//	
 	// 게시판 입력창 화면
 	@RequestMapping(value = "/board/insertForm", method = RequestMethod.GET)
 	// http://localhost:8080/board/insertForm

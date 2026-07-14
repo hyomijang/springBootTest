@@ -1,0 +1,142 @@
+@charset "UTF-8";
+
+:root {
+    --notion-bg: #ffffff;
+    --notion-text: #37352f;
+    --notion-text-light: #787774;
+    --notion-border: rgba(55, 53, 47, 0.16);
+    --notion-bg-hover: rgba(55, 53, 47, 0.08);
+    
+    /* 화려한 스타일을 위한 커스텀 컬러 변수 추가 */
+    --gradient-start: #ff7e5f;
+    --gradient-end: #feb47b;
+    --accent-glow: rgba(255, 126, 95, 0.2);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background-color: var(--notion-bg);
+    color: var(--notion-text);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* 전체 컨테이너: 아래에서 위로 부드럽게 올라오면서 나타나는 애니메이션 */
+.notion-result-container {
+    width: 100%;
+    max-width: 500px;
+    padding: 32px;
+    box-sizing: border-box;
+    text-align: center;
+    animation: fadeInUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* 화려하게 변신한 콜아웃 박스 (그라데이션 보더 + 은은한 그림자 + 부드러운 움직임) */
+.notion-callout {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    background: #ffffff;
+    border-radius: 16px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05), 
+                0 1px 3px rgba(0, 0, 0, 0.02);
+    margin-bottom: 32px;
+    text-align: left;
+    
+    /* 테두리에 화려한 그라데이션 효과 부여 */
+    border: 2px solid transparent;
+    background-image: linear-gradient(#fff, #fff), linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    
+    /* 등장 후 지속적으로 위아래로 움직이는 애니메이션 */
+    animation: float 3s ease-in-out infinite;
+}
+
+/* 이모지 애니메이션: 알림이 울리는 듯한 회전(흔들림) 효과 */
+.notion-callout-emoji {
+    font-size: 28px;
+    line-height: 1;
+    user-select: none;
+    animation: ring 2.5s ease-in-out infinite;
+    display: inline-block;
+}
+
+.notion-callout-text {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--notion-text);
+}
+
+/* 목록 이동 버튼: 세련된 그라데이션 및 호버 시 확대 + 글로우 효과 */
+.notion-link-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 46px;
+    padding: 0 28px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 30px; /* 둥근 버튼 스타일 */
+    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+    box-shadow: 0 4px 15px var(--accent-glow);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 버튼 호버 및 액션 애니메이션 */
+.notion-link-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 25px rgba(255, 126, 95, 0.4);
+}
+
+.notion-link-btn:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+
+/* ==========================================================
+   애니메이션 키프레임 정의 (Keyframes)
+   ========================================================== */
+
+/* 1. 컨테이너 등장 애니메이션 (Fade In + Slide Up) */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 2. 콜아웃 박스 공중 부양 애니메이션 (Floating) */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+/* 3. 이모지 알림 흔들림 애니메이션 (Ringing) */
+@keyframes ring {
+    0%, 100% { transform: rotate(0); }
+    10% { transform: rotate(15deg); }
+    20% { transform: rotate(-10deg); }
+    30% { transform: rotate(10deg); }
+    40% { transform: rotate(-5deg); }
+    50% { transform: rotate(0); }
+}
